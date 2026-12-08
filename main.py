@@ -1,6 +1,6 @@
-"""Passo 1: a API no ar e a primeira rota de leitura."""
+"""Passo 2: buscar um radar pelo id e responder 404 quando ele não existe."""
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 
 from dados import carregar_radares
 
@@ -17,3 +17,11 @@ def raiz():
 @app.get("/radares")
 def listar_radares():
     return RADARES
+
+
+@app.get("/radares/{radar_id}")
+def buscar_radar(radar_id: int):
+    for radar in RADARES:
+        if radar["id"] == radar_id:
+            return radar
+    raise HTTPException(status_code=404, detail="Radar não encontrado")
