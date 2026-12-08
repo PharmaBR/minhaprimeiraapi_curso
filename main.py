@@ -1,11 +1,4 @@
-"""Sua primeira API: radares do DF.
-
-Comece por aqui. Rode com:
-
-    python -m uvicorn main:app --reload
-
-e abra http://127.0.0.1:8000/docs no navegador.
-"""
+"""Passo 1: a API no ar e a primeira rota de leitura."""
 
 from fastapi import FastAPI
 
@@ -16,16 +9,11 @@ app = FastAPI(title="API de Radares do DF")
 RADARES = carregar_radares()
 
 
-# PASSO 1: crie a rota GET / e a rota GET /radares
+@app.get("/")
+def raiz():
+    return {"mensagem": "API de Radares do DF no ar!"}
 
 
-# PASSO 2: crie a rota GET /radares/{radar_id} (com 404 quando não existir)
-
-
-# PASSO 3: crie a rota POST /radares (com um modelo Pydantic)
-
-
-# PASSO 4 (com IA): testes, PUT, DELETE e o filtro ?via=
-
-
-# PASSO 5: GET /radares/proximos
+@app.get("/radares")
+def listar_radares():
+    return RADARES
