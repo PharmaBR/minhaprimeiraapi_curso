@@ -110,3 +110,32 @@ def test_remover_devolve_204_e_o_radar_some():
 def test_remover_id_inexistente_devolve_404():
     resposta = client.delete("/radares/9999")
     assert resposta.status_code == 404
+
+
+# GET /radares/proximos
+# Ponto de referência dos testes: a Rodoviária do Plano Piloto.
+RODOVIARIA = {"lat": -15.7938, "lon": -47.8828}
+
+
+def test_proximos_devolve_so_os_radares_dentro_do_raio_em_ordem():
+    resposta = client.get("/radares/proximos", params=RODOVIARIA)
+    assert resposta.status_code == 200
+    radares = resposta.json()
+    assert [radar["id"] for radar in radares] == [6, 5]
+    assert radares[0]["distancia_km"] <= radares[1]["distancia_km"] <= 2
+
+
+def test_proximos_com_raio_maior_devolve_mais_radares():
+    resposta = client.get("/radares/proximos", params=dict(RODOVIARIA, raio_km=50))
+    assert resposta.status_code == 200
+    assert len(resposta.json()) == 24
+
+
+def test_proximos_sem_lat_e_lon_devolve_422():
+    resposta = client.get("/radares/proximos")
+    assert resposta.status_code == 422
+
+
+def test_proximos_com_raio_zero_devolve_422():
+    resposta = client.get("/radares/proximos", params=dict(RODOVIARIA, raio_km=0))
+    assert resposta.status_code == 422

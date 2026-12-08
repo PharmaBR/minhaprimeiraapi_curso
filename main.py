@@ -1,11 +1,12 @@
-"""Passo 4 (com IA): filtro ?via=, PUT e DELETE, escritos a partir do CONTRATO.md."""
+"""Passo 5: GET /radares/proximos, a pergunta que o dispositivo no carro faz de verdade."""
 
 from typing import Literal, Optional
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel, Field
 
 from dados import carregar_radares
+from geo import distancia_km
 
 app = FastAPI(title="API de Radares do DF")
 
@@ -33,6 +34,22 @@ def listar_radares(via: Optional[str] = None):
     if via is None:
         return RADARES
     return [radar for radar in RADARES if via.lower() in radar["via"].lower()]
+
+
+# Atenção à ordem: esta rota precisa vir ANTES de /radares/{radar_id}.
+# Se vier depois, o FastAPI tenta ler "proximos" como um id e responde 422.
+@app.get("/radares/proximos")
+def radares_proximos(
+    lat: float = Query(ge=-90, le=90),
+    lon: float = Query(ge=-180, le=180),
+    raio_km: float = Query(default=2, gt=0, le=50),
+):
+    encontrados = []
+    for radar in RADARES:
+        distancia = distancia_km(lat, lon, radar["lat"], radar["lon"])
+        if distancia <= raio_km:
+            encontrados.append(dict(radar, distancia_km=round(distancia, 2)))
+    return sorted(encontrados, key=lambda radar: radar["distancia_km"])
 
 
 @app.get("/radares/{radar_id}")
