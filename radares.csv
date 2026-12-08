@@ -1,0 +1,25 @@
+id,via,sentido,lat,lon,limite_kmh,tipo
+1,Eixo Rodoviário Sul (DF-002),Norte,-15.8105,-47.8952,80,fixo
+2,Eixo Rodoviário Sul (DF-002),Sul,-15.8262,-47.9081,80,fixo
+3,Eixo Rodoviário Norte (DF-002),Norte,-15.7701,-47.8835,80,fixo
+4,Eixo Rodoviário Norte (DF-002),Sul,-15.7534,-47.8812,80,fixo
+5,Eixo Monumental,Oeste,-15.7899,-47.8990,60,fixo
+6,Eixo Monumental,Leste,-15.7925,-47.8921,60,avanco_sinal
+7,W3 Sul,Sul,-15.8033,-47.8987,60,avanco_sinal
+8,W3 Norte,Norte,-15.7702,-47.8891,60,avanco_sinal
+9,L2 Sul,Sul,-15.8120,-47.8835,60,fixo
+10,L4 Sul,Norte,-15.8204,-47.8612,70,fixo
+11,EPTG (DF-085),Oeste,-15.8031,-47.9614,80,fixo
+12,EPTG (DF-085),Leste,-15.8172,-48.0093,80,fixo
+13,EPTG (DF-085),Oeste,-15.8275,-48.0391,60,redutor
+14,EPIA (DF-003),Norte,-15.7742,-47.9405,80,fixo
+15,EPIA (DF-003),Sul,-15.8301,-47.9498,80,fixo
+16,Via Estrutural (DF-095),Oeste,-15.7793,-47.9872,80,fixo
+17,Via Estrutural (DF-095),Leste,-15.7811,-48.0204,60,redutor
+18,EPNB (DF-075),Oeste,-15.8697,-47.9731,70,fixo
+19,EPNB (DF-075),Leste,-15.8742,-48.0012,60,redutor
+20,EPDB (DF-025),Sul,-15.8421,-47.8694,70,fixo
+21,Ponte JK,Leste,-15.8231,-47.8302,60,fixo
+22,Primeira Avenida do Sudoeste,Oeste,-15.7952,-47.9243,40,redutor
+23,Avenida das Araucárias,Sul,-15.8402,-48.0215,30,redutor
+24,BR-020,Norte,-15.6603,-47.8011,80,fixo
