@@ -6,13 +6,13 @@ O GitHub é onde o código mora, com histórico. Aqui ele aparece em três momen
 
 1. Crie sua conta em https://github.com (vai pedir confirmação por e-mail).
 2. Abra o repositório do curso e clique em **Fork**. Agora existe uma cópia sua:
-   `github.com/SEU-USUARIO/primeira-api-radares`.
+   `github.com/SEU-USUARIO/minhaprimeiraapi_curso`.
 3. No **seu** fork, clique no botão verde **Code** e escolha um caminho:
 
 | Caminho | Quando usar | Como |
 |---|---|---|
 | Download ZIP | Python funciona na sua máquina | **Code → Download ZIP**, extraia e abra a pasta |
-| git clone | Você tem o git instalado | `git clone https://github.com/SEU-USUARIO/primeira-api-radares.git` |
+| git clone | Você tem o git instalado | `git clone https://github.com/SEU-USUARIO/minhaprimeiraapi_curso.git` |
 | Codespaces | Nada instala na sua máquina | **Code → Codespaces → Create codespace on main** |
 
 ## 2. No meio: ler a história do projeto

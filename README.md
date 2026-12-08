@@ -59,7 +59,7 @@ O Codespaces oferece abrir a porta 8000 no navegador. Acrescente `/docs` ao ende
 Abra, trocando `SEU-USUARIO` pelo seu usuário do GitHub:
 
 ```
-https://colab.research.google.com/github/SEU-USUARIO/primeira-api-radares/blob/main/colab/primeira_api.ipynb
+https://colab.research.google.com/github/SEU-USUARIO/minhaprimeiraapi_curso/blob/main/colab/primeira_api.ipynb
 ```
 
 No Colab não há servidor nem `/docs`: você faz as requisições por código, uma por linha.
