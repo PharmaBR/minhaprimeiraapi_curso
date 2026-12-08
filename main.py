@@ -1,6 +1,6 @@
-"""Passo 3: criar um radar com POST, validando o corpo com Pydantic."""
+"""Passo 4 (com IA): filtro ?via=, PUT e DELETE, escritos a partir do CONTRATO.md."""
 
-from typing import Literal
+from typing import Literal, Optional
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
@@ -13,7 +13,7 @@ RADARES = carregar_radares()
 
 
 class RadarEntrada(BaseModel):
-    """O que o cliente envia para criar um radar (o id quem define é o servidor)."""
+    """O que o cliente envia para criar ou substituir um radar."""
 
     via: str = Field(min_length=2)
     sentido: str = Field(min_length=2)
@@ -29,8 +29,10 @@ def raiz():
 
 
 @app.get("/radares")
-def listar_radares():
-    return RADARES
+def listar_radares(via: Optional[str] = None):
+    if via is None:
+        return RADARES
+    return [radar for radar in RADARES if via.lower() in radar["via"].lower()]
 
 
 @app.get("/radares/{radar_id}")
@@ -47,3 +49,23 @@ def criar_radar(entrada: RadarEntrada):
     novo["id"] = max(radar["id"] for radar in RADARES) + 1
     RADARES.append(novo)
     return novo
+
+
+@app.put("/radares/{radar_id}")
+def substituir_radar(radar_id: int, entrada: RadarEntrada):
+    for posicao, radar in enumerate(RADARES):
+        if radar["id"] == radar_id:
+            atualizado = entrada.model_dump()
+            atualizado["id"] = radar_id
+            RADARES[posicao] = atualizado
+            return atualizado
+    raise HTTPException(status_code=404, detail="Radar não encontrado")
+
+
+@app.delete("/radares/{radar_id}", status_code=204)
+def remover_radar(radar_id: int):
+    for posicao, radar in enumerate(RADARES):
+        if radar["id"] == radar_id:
+            del RADARES[posicao]
+            return
+    raise HTTPException(status_code=404, detail="Radar não encontrado")
